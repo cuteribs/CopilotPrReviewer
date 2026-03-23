@@ -80,7 +80,7 @@ export function createBatches(
         let currentTokens = 0;
 
         for (const file of files) {
-            const content = file.newContent ?? "";
+            const content = extendReview ? (file.newContent ?? "") : "";
             const diff = file.patch;
             const fileTokens = countTokens(content) + (extendReview ? 0 : countTokens(diff));
 
